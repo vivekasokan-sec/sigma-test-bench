@@ -1,0 +1,35 @@
+title: LD_PRELOAD From World-Writable Path
+id: 7710b2b4-4f51-4242-8da8-9df3036fcc6a
+status: experimental
+description: |
+    Detects a command line that assigns LD_PRELOAD to a library under /tmp, /var/tmp, or /dev/shm.
+    An LD_PRELOAD value under /usr/lib is not covered. The rule looks at the command line, not at the process environment block.
+references:
+    - https://man7.org/linux/man-pages/man8/ld.so.8.html
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.stealth
+    - attack.execution
+    - attack.t1574.006
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_preload:
+        CommandLine|contains: 'LD_PRELOAD='
+    selection_tmp:
+        CommandLine|contains:
+            - '/tmp/'
+            - '/var/tmp/'
+            - '/dev/shm/'
+    condition: selection_preload and selection_tmp
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A developer preloading a library they just built under /tmp. Confirm the library path is expected for that user.
+level: high
+license: MIT

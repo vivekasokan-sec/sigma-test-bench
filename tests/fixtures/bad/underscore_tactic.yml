@@ -1,0 +1,22 @@
+title: Fixture Rule
+id: 99999999-9999-4999-8999-999999999992
+status: experimental
+description: Bad or good fixture used by the linter tests.
+author: Vivek Asokan
+date: 2026-12-15
+references:
+    - https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md
+falsepositives:
+    - Synthetic fixture.
+tags:
+    - attack.credential-access
+    - attack.credential_access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains: LAB
+    condition: selection
+level: low

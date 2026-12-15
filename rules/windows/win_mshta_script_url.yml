@@ -1,0 +1,37 @@
+title: Mshta Script Protocol With Remote URL
+id: 870132ec-7491-4e88-a624-e90cfef2778a
+status: experimental
+description: |
+    Detects mshta.exe command lines that use the javascript or vbscript protocol and also contain an http or https URL.
+    A local HTA path with neither a script protocol nor a URL does not match.
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/aa767914(v=vs.85)
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.stealth
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\mshta.exe'
+    selection_protocol:
+        CommandLine|contains:
+            - 'javascript:'
+            - 'vbscript:'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: selection_image and selection_protocol and selection_url
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - An internal application that still launches an HTML application from an intranet URL. Uncommon on current Windows builds.
+level: high
+license: MIT

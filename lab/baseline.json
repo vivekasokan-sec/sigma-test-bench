@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "tool": "sigma-test-bench",
+  "tool_version": "0.1.0",
+  "aggregate": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 6,
+    "fn": 0
+  },
+  "rules": {
+    "4539b126-f988-4cc7-823c-7cb952a76edc": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "Python Socket Tied To Subprocess Or Pty"
+    },
+    "47450ffb-2a58-48be-a76a-f574cbfd1211": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "Append Or Tee Into Authorized Keys"
+    },
+    "570ee5b5-e592-4f8f-82fb-6eb3d3973aa2": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "Cron Entry Pointing At Temp Payload"
+    },
+    "6d2ed7b4-8611-43b0-acf0-66391fdded20": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "Sudoers Drop-In Grants NOPASSWD"
+    },
+    "7710b2b4-4f51-4242-8da8-9df3036fcc6a": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "LD_PRELOAD From World-Writable Path"
+    },
+    "8ef3aec9-f213-47ed-a0d1-2b62aadc0320": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "title": "Download Piped Into A Shell"
+    }
+  }
+}

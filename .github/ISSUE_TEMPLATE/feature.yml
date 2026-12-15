@@ -1,0 +1,22 @@
+name: Feature request
+description: A change to the test harness
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to test today
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you want the tool to do
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: What this should not do
+      description: For example hunting, live collection, or copying another project's rules.

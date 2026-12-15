@@ -1,0 +1,40 @@
+title: Python Socket Tied To Subprocess Or Pty
+id: 4539b126-f988-4cc7-823c-7cb952a76edc
+status: experimental
+description: |
+    Detects python or python3 command lines that combine socket, subprocess, and connect, or that call pty.spawn.
+    A socket client that does not start a subprocess, and a local subprocess with no socket, do not match.
+references:
+    - https://docs.python.org/3/library/subprocess.html
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.t1059.006
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_image:
+        Image|endswith:
+            - '/python'
+            - '/python3'
+            - '/python3.11'
+            - '/python3.12'
+    selection_socket:
+        CommandLine|contains|all:
+            - 'socket'
+            - 'subprocess'
+            - 'connect'
+    selection_pty:
+        CommandLine|contains: 'pty.spawn'
+    condition: selection_image and (selection_socket or selection_pty)
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A maintenance script that opens a socket and starts a subprocess for a documented health check. Read the command before paging anyone.
+level: high
+license: MIT

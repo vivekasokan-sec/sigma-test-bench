@@ -1,0 +1,52 @@
+{
+  "image": "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+  "machines": [
+    {
+      "name": "viveka-dc",
+      "hostname": "VIVEKA-DC",
+      "role": "Active Directory domain controller",
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "version_id": "24.04",
+        "version": "24.04.5 LTS (Noble Numbat)"
+      },
+      "install_rc": 0,
+      "samba_version": "Version 4.19.5-Ubuntu",
+      "domain": {},
+      "provision_rc": 0,
+      "domain_info": "Forest           : viveka.lab\nDomain           : viveka.lab\nNetbios domain   : VIVEKA\nDC name          : viveka-dc.viveka.lab\nDC netbios name  : VIVEKA-DC\nServer site      : Default-First-Site-Name\nClient site      : Default-First-Site-Name",
+      "packages": "samba 2:4.19.5+dfsg-4ubuntu9.10\nsamba-common-bin 2:4.19.5+dfsg-4ubuntu9.10",
+      "ip": "172.18.0.2"
+    },
+    {
+      "name": "viveka-fts",
+      "hostname": "VIVEKA-FTS",
+      "role": "HTTP file transfer server",
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "version_id": "24.04",
+        "version": "24.04.5 LTS (Noble Numbat)"
+      },
+      "ip": "172.18.0.3",
+      "http_rc": 0,
+      "http_body": "VIVEKA-FTS\nPython 3.12.3\n#!/bin/sh\necho viveka-lab-ok\n\n",
+      "error": ""
+    },
+    {
+      "name": "viveka-cl1",
+      "hostname": "VIVEKA-CL1",
+      "role": "Client that runs planted and benign commands",
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "version_id": "24.04",
+        "version": "24.04.5 LTS (Noble Numbat)"
+      },
+      "setup_rc": 0,
+      "plant_rc": 0,
+      "events": 12,
+      "ldap_srv": "Using domain server:\nName: 172.18.0.2\nAddress: 172.18.0.2#53\nAliases: \n\n_ldap._tcp.viveka.lab has SRV record 0 100 389 viveka-dc.viveka.lab.",
+      "join_output": "Password for Administrator@VIVEKA.LAB: \nWarning: Your password will expire in 41 days on Tue Jan 26 10:54:17 2027\nkinit:0\nUsing short domain name -- VIVEKA\nJoined 'VIVEKA-CL1' to dns domain 'viveka.lab'\nNo DNS domain configured for viveka-cl1. Unable to perform DNS Update.\njoin:0\nJoin is OK\ntestjoin:0\ndebconf: delaying package configuration, since apt-utils is not installed\nWARNING: The option -k|--kerberos is deprecated!\nget_kdc_ip_string: get_kdc_list fail NT_STATUS_NO_LOGON_SERVERS\nget_kdc_ip_string: get_kdc_list fail NT_STATUS_NO_LOGON_SERVERS\nDNS update failed: NT_STATUS_INVALID_PARAMETER\n",
+      "error": ""
+    }
+  ]
+}

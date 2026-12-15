@@ -1,0 +1,35 @@
+title: PowerShell Encoded Command With Hidden Window
+id: ca0a045e-241f-4b5c-92e8-aab6fd9b4fce
+status: experimental
+description: |
+    Detects powershell.exe started with -EncodedCommand and a hidden window style.
+    The short -enc form is left out on purpose: it is a prefix of -Encoding, which is used by ordinary scripts.
+references:
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\powershell.exe'
+    selection_encoded:
+        CommandLine|contains: '-EncodedCommand'
+    selection_hidden:
+        CommandLine|windash|contains:
+            - '-WindowStyle Hidden'
+            - '-w hidden'
+    condition: selection_image and selection_encoded and selection_hidden
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A management task that intentionally launches an encoded hidden PowerShell command. Decode the payload before treating the event as malicious.
+level: high
+license: MIT

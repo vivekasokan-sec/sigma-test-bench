@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "tool": "sigma-test-bench",
+  "tool_version": "0.1.0",
+  "aggregate": {
+    "tp": 28,
+    "fp": 0,
+    "tn": 42,
+    "fn": 0
+  },
+  "rules": {
+    "4539b126-f988-4cc7-823c-7cb952a76edc": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Python Socket Tied To Subprocess Or Pty"
+    },
+    "47450ffb-2a58-48be-a76a-f574cbfd1211": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Append Or Tee Into Authorized Keys"
+    },
+    "47a24d99-da83-4ea7-9622-4bdc0802a2b6": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Scheduled Task Create Action In Public Path"
+    },
+    "570ee5b5-e592-4f8f-82fb-6eb3d3973aa2": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Cron Entry Pointing At Temp Payload"
+    },
+    "6d2ed7b4-8611-43b0-acf0-66391fdded20": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Sudoers Drop-In Grants NOPASSWD"
+    },
+    "7710b2b4-4f51-4242-8da8-9df3036fcc6a": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "LD_PRELOAD From World-Writable Path"
+    },
+    "81b4bf2b-2fea-4c56-a34a-7e78beb00500": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Regsvr32 Scrobj With Remote Scriptlet"
+    },
+    "870132ec-7491-4e88-a624-e90cfef2778a": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Mshta Script Protocol With Remote URL"
+    },
+    "8ef3aec9-f213-47ed-a0d1-2b62aadc0320": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Download Piped Into A Shell"
+    },
+    "b7e8f7ca-9d85-4cee-983f-c2c77316b6cd": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Service Installed From Temp Path"
+    },
+    "ca0a045e-241f-4b5c-92e8-aab6fd9b4fce": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "PowerShell Encoded Command With Hidden Window"
+    },
+    "d2956ac5-62c6-4cd3-a0f1-423582c2a0a2": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Certutil URL Cache Download With Split"
+    },
+    "e3f13aa7-74d0-4265-bd70-3a03315dfbc6": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Wmic Process Call Create"
+    },
+    "ebd89d61-8678-42d2-b4ff-b3c7e76a6446": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "title": "Rundll32 Comsvcs MiniDump"
+    }
+  }
+}

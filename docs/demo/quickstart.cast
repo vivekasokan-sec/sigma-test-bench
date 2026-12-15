@@ -1,0 +1,4 @@
+{"version": 2, "width": 100, "height": 22, "timestamp": 1797332519, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "dumb"}, "title": "sigma-test-bench quickstart"}
+[0.003003, "o", "viveka@viveka-lab:~$ sigma-test-bench run --rules rules --samples samples\r\n"]
+[0.247802, "o", "# sigma-test-bench\r\n\r\nAuthorized use only. Run sigma-test-bench on rules and events from systems or code you own or are authorized to assess. The tool reads local files and does not connect to hosts.\r\n\r\n## Summary\r\n\r\n- Rules: 14\r\n- Untested rules: 0\r\n- Labelled cases: 70\r\n- Counts: tp=28 fp=0 tn=42 fn=0 errors=0\r\n- Precision: 1.0000\r\n- Recall (detection rate): 1.0000\r\n- False-positive rate: 0.0000\r\n\r\n"]
+[1.27747, "o", "viveka@viveka-lab:~$ "]

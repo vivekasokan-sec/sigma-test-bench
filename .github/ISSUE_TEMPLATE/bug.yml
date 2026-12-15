@@ -1,0 +1,29 @@
+name: Bug
+description: sigma-test-bench failed on a synthetic rule or sample
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach real logs, host names, or command lines. A synthetic rule and a synthetic event are enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command, exit code, and the finding code (for example STB201).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: sigma-test-bench and Python versions.
+    validations:
+      required: true

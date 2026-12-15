@@ -1,0 +1,35 @@
+title: Regsvr32 Scrobj With Remote Scriptlet
+id: 81b4bf2b-2fea-4c56-a34a-7e78beb00500
+status: experimental
+description: |
+    Detects regsvr32.exe loading scrobj.dll together with an http or https URL.
+    Local COM registration that never names scrobj.dll is ignored.
+references:
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.stealth
+    - attack.t1218.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\regsvr32.exe'
+    selection_scrobj:
+        CommandLine|contains: 'scrobj.dll'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+    condition: selection_image and selection_scrobj and selection_url
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A lab that hosts a signed scriptlet on an internal HTTPS server and registers it with regsvr32. Rare outside a build system.
+level: high
+license: MIT

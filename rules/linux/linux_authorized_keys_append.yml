@@ -1,0 +1,34 @@
+title: Append Or Tee Into Authorized Keys
+id: 47450ffb-2a58-48be-a76a-f574cbfd1211
+status: experimental
+description: |
+    Detects a command line that names authorized_keys and either appends with >> or writes through tee.
+    Reading the file does not match. A single > redirect is a known gap of this example and is labelled as a negative on purpose.
+references:
+    - https://man.openbsd.org/sshd
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_path:
+        CommandLine|contains: 'authorized_keys'
+    selection_write:
+        CommandLine|contains:
+            - '>>'
+            - 'tee '
+    condition: selection_path and selection_write
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A user adding their own key to authorized_keys during account setup. Confirm the key material and the account.
+level: high
+license: MIT

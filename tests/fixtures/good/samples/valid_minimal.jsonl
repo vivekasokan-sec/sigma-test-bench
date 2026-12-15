@@ -1,0 +1,2 @@
+{"name": "hit", "label": "positive", "timestamp": "2026-12-15T00:00:00Z", "logsource": {"category": "process_creation", "product": "windows"}, "event": {"Hostname": "VIVEKA-CL1.viveka.lab", "User": "viveka.admin", "CommandLine": "xx LAB-MARKER yy"}}
+{"name": "miss", "label": "negative", "timestamp": "2026-12-15T00:00:00Z", "logsource": {"category": "process_creation", "product": "windows"}, "event": {"Hostname": "VIVEKA-CL1.viveka.lab", "User": "viveka.admin", "CommandLine": "nothing to see"}}

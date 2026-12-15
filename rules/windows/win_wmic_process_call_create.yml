@@ -1,0 +1,34 @@
+title: Wmic Process Call Create
+id: e3f13aa7-74d0-4265-bd70-3a03315dfbc6
+status: experimental
+description: |
+    Detects wmic.exe command lines that contain process, call, and create together.
+    Process listing and other wmic aliases do not match. The words may appear in any order.
+references:
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.t1047
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\wmic.exe'
+    selection_create:
+        CommandLine|contains|all:
+            - 'process'
+            - 'call'
+            - 'create'
+    condition: selection_image and selection_create
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - An older inventory script that still creates a process through WMIC. Microsoft has retired the WMIC binary; any hit deserves a look at the created command.
+level: medium
+license: MIT

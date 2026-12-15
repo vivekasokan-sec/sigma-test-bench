@@ -1,0 +1,33 @@
+title: Rundll32 Comsvcs MiniDump
+id: ebd89d61-8678-42d2-b4ff-b3c7e76a6446
+status: experimental
+description: |
+    Detects rundll32.exe command lines that name both comsvcs.dll and MiniDump.
+    Other rundll32 exports, including other comsvcs exports, are ignored.
+references:
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\rundll32.exe'
+    selection_dump:
+        CommandLine|contains|all:
+            - 'comsvcs.dll'
+            - 'MiniDump'
+    condition: selection_image and selection_dump
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A support engineer dumping a process they were asked to capture. The target pid and the dump path decide whether it is lsass.
+level: high
+license: MIT

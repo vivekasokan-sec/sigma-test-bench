@@ -1,0 +1,33 @@
+title: Service Installed From Temp Path
+id: b7e8f7ca-9d85-4cee-983f-c2c77316b6cd
+status: experimental
+description: |
+    Detects System event 7045 when the new service ImagePath contains AppData\Local\Temp or Windows\Temp.
+    Service installs whose binary stays under System32 or Program Files are out of scope.
+references:
+    - https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+        ImagePath|contains:
+            - '\AppData\Local\Temp\'
+            - '\Windows\Temp\'
+    condition: selection
+fields:
+    - EventID
+    - ServiceName
+    - ImagePath
+falsepositives:
+    - A temporary service created by an installer that deletes the binary after setup. Check whether the service remains running.
+level: high
+license: MIT

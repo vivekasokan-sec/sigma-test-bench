@@ -1,0 +1,37 @@
+title: Scheduled Task Create Action In Public Path
+id: 47a24d99-da83-4ea7-9622-4bdc0802a2b6
+status: experimental
+description: |
+    Detects schtasks.exe creating a task whose command line also names a binary under Users\Public or ProgramData.
+    Queries and tasks that run an image from System32 are not covered.
+references:
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\schtasks.exe'
+    selection_create:
+        CommandLine|windash|contains: '/Create'
+    selection_public:
+        CommandLine|contains:
+            - '\Users\Public\'
+            - '\ProgramData\'
+    condition: selection_image and selection_create and selection_public
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A software installer that creates a per-machine task pointing at a binary it just wrote under ProgramData.
+level: medium
+license: MIT

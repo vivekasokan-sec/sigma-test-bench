@@ -1,0 +1,17 @@
+title: Filter Fixture
+id: 15151515-1515-4151-8151-151515151515
+status: experimental
+description: Filter documents are refused by this bench.
+author: Vivek Asokan
+date: 2026-12-15
+references:
+    - https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md
+falsepositives:
+    - Synthetic fixture.
+tags:
+    - attack.execution
+    - attack.t1059
+filter:
+    selection:
+        CommandLine|contains: LAB
+level: low

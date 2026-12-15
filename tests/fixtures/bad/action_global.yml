@@ -1,0 +1,19 @@
+title: Action Fixture
+id: 16161616-1616-4161-8161-161616161616
+status: experimental
+description: Collection actions are refused by this bench.
+author: Vivek Asokan
+date: 2026-12-15
+references:
+    - https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md
+falsepositives:
+    - Synthetic fixture.
+tags:
+    - attack.execution
+    - attack.t1059
+action: global
+detection:
+    selection:
+        CommandLine|contains: LAB
+    condition: selection
+level: low

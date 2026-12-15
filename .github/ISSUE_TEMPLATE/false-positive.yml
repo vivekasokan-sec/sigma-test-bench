@@ -1,0 +1,28 @@
+name: False positive
+description: A labelled ordinary event matched, or a rule is too broad
+title: "[false positive] "
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a synthetic event. Do not paste a real command line, user name, or host name.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule file or rule id
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic negative sample
+      description: A JSONL line with label negative that should not match.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this should stay quiet
+    validations:
+      required: true

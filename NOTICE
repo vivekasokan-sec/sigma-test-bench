@@ -1,0 +1,28 @@
+sigma-test-bench
+Copyright 2026 Vivek Asokan
+
+This project is licensed under the MIT License. See LICENSE.
+
+pySigma is a required dependency and is licensed under LGPL-2.1-only. This
+project does not vendor or modify pySigma. It calls the published SigmaMatcher
+API. See https://github.com/SigmaHQ/pySigma
+If you distribute pySigma yourself, for example in a published container image
+or a frozen executable, also ship the LGPL-2.1 licence text, tell users where
+the pySigma source is, and tell them how to replace the library. The
+Dockerfile in this repository installs pySigma from PyPI. It does not vendor
+the library.
+
+src/sigma_test_bench/data/enterprise_attack_20_1.json is an index of Enterprise
+ATT&CK technique ids, names, tactic shortnames, and revoked or deprecated
+flags, derived from attack-stix-data v20.1
+(https://github.com/mitre-attack/attack-stix-data, file
+enterprise-attack/enterprise-attack-20.1.json, SHA-256
+539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5).
+The index does not include technique descriptions. It is vendored so tag
+checks do not need a network call.
+
+MITRE ATT&CK® is used under the ATT&CK Terms of Use, https://attack.mitre.org/resources/legal-and-branding/terms-of-use/. The MITRE Corporation grants a non-exclusive, royalty-free license to use ATT&CK for research, development, and commercial purposes. Any copy made for such purposes is authorized provided that MITRE's copyright designation and this license are reproduced in the copy. "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+
+The public-corpus benchmark downloads SigmaHQ/sigma (Detection Rule License)
+and sbousseaden/EVTX-ATTACK-SAMPLES (GPL-3.0) at verify time. Neither tree is
+vendored in this repository. Committed output is aggregate counts only.

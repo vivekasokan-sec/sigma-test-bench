@@ -1,0 +1,42 @@
+title: Download Piped Into A Shell
+id: 8ef3aec9-f213-47ed-a0d1-2b62aadc0320
+status: experimental
+description: |
+    Detects a shell process whose command line fetches with curl or wget and pipes the result into sh or bash.
+    A download that writes a file, and a pipe that does not fetch, stay out of scope. The process image has to be the shell, not curl itself.
+references:
+    - https://www.gnu.org/software/bash/manual/html_node/Pipelines.html
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_shell:
+        Image|endswith:
+            - '/bash'
+            - '/sh'
+            - '/dash'
+    selection_fetch:
+        CommandLine|contains:
+            - 'curl '
+            - 'wget '
+    selection_pipe:
+        CommandLine|contains:
+            - '| bash'
+            - '| sh'
+            - '|bash'
+            - '|sh'
+    condition: selection_shell and selection_fetch and selection_pipe
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A bootstrap script checked into a repository that installs a package by piping a known URL into bash. Read the URL before ignoring the event.
+level: high
+license: MIT

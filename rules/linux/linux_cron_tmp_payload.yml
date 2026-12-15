@@ -1,0 +1,39 @@
+title: Cron Entry Pointing At Temp Payload
+id: 570ee5b5-e592-4f8f-82fb-6eb3d3973aa2
+status: experimental
+description: |
+    Detects a command line that edits cron and also names a path under /tmp, /var/tmp, or /dev/shm.
+    crontab -l and cron entries that run a binary from /usr/local/bin do not match.
+references:
+    - https://man7.org/linux/man-pages/man5/crontab.5.html
+author: Vivek Asokan
+date: 2026-12-15
+modified: 2026-12-15
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1053.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_cron:
+        CommandLine|contains:
+            - '/etc/cron.d/'
+            - '/etc/crontab'
+            - 'crontab '
+    selection_tmp:
+        CommandLine|contains:
+            - '/tmp/'
+            - '/var/tmp/'
+            - '/dev/shm/'
+    condition: selection_cron and selection_tmp
+fields:
+    - Image
+    - CommandLine
+    - User
+falsepositives:
+    - A build user installing a short-lived cron entry that calls a script they compiled under /tmp. Check the script owner and whether the entry survives.
+level: medium
+license: MIT
