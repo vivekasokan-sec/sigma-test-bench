@@ -4,7 +4,7 @@ Date: 2026-12-15. Authorized use only. The lab is containers on a machine this p
 
 ## Test lab
 
-Vivek A built a 3-machine lab: a domain controller, a file server, and a client. All three are containers from `ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391`, which is Ubuntu 24.04.5 LTS.
+I built a 3-machine lab: a domain controller, a file server, and a client. All three are containers from `ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391`, which is Ubuntu 24.04.5 LTS.
 
 ```mermaid
 flowchart LR

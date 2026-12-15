@@ -35,7 +35,7 @@ The 14 original rules and 70 labelled events in this repository:
 tp=28 fp=0 tn=42 fn=0 precision=1.0000 recall=1.0000 false_positive_rate=0.0000
 ```
 
-Vivek A built a 3-machine lab: `VIVEKA-DC`, `VIVEKA-FTS`, and `VIVEKA-CL1`. Six Linux rules and 12 captured commands scored `tp=6 fp=0 tn=6 fn=0 precision=1.0000 recall=1.0000 false_positive_rate=0.0000`. `net ads testjoin` printed `Join is OK`. The client name was not registered in DNS.
+I built a 3-machine lab: `VIVEKA-DC`, `VIVEKA-FTS`, and `VIVEKA-CL1`. Six Linux rules and 12 captured commands scored `tp=6 fp=0 tn=6 fn=0 precision=1.0000 recall=1.0000 false_positive_rate=0.0000`. `net ads testjoin` printed `Join is OK`. The client name was not registered in DNS.
 
 The public corpus, same day: 3163 rule files seen, 3162 parsed, 2256 with a compatible event, 311 with a match, and 1073 matches. 7840 events had a channel. 29524 empty-channel records were skipped. Lint findings: 806. A hit there is an unlabelled trace match, not a confirmed true positive. The result file stores match counts, not rule ids or titles.
 
@@ -65,7 +65,7 @@ Expected output includes this line. Yours should match it:
 tp=28 fp=0 tn=42 fn=0 precision=1.0000 recall=1.0000 false_positive_rate=0.0000
 ```
 
-That is agreement with those labels. It is not a study of production logs. The [false-positive rate](docs/explained/false-positive.md) on this pack is 0.0000 (0 false positives out of 42 labelled negatives). How to read each word is in [precision and recall](docs/explained/precision-recall.md). The picture above is a recording of this command. The full table is in [the sample report](docs/sample-output/sample-pack.md).
+That is agreement with the labels written for the sample rules. It is not a study of production logs ([how the rates are defined](docs/explained/false-positive.md)). How to read each word is in [precision and recall](docs/explained/precision-recall.md). The picture above is a recording of this command. The full table is in [the sample report](docs/sample-output/sample-pack.md).
 
 3. Lint, evaluate, and compare the saved baseline:
 
@@ -92,7 +92,7 @@ If a command fails, see [troubleshooting](docs/troubleshooting.md). Rebuild step
 
 ## Our approach
 
-Treats a Sigma rule like code: it lints the rule, matches it against labelled positive and negative events, and reports misses and false hits per rule. Rules and sample events in this repository are original.
+Treats a Sigma rule like code: it lints the rule, matches it against labelled positive and negative events, and reports missed detections and unexpected matches per rule. Rules and sample events in this repository are original.
 
 ## Third-party components and data
 
@@ -106,11 +106,9 @@ Details are in [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
 sigma-cli (LGPL-2.1), Chainsaw (GPL-3.0) and Zircolite (LGPL) run Sigma rules against logs. This project is not affiliated with them and contains none of their code.
 
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
-- The sample-pack false-positive rate above is label agreement. It is not a production false-positive rate.
+- The sample-pack counts above describe agreement with the labels, not production logs.
 - There is no field-mapping pipeline. A rule that says `Image` does not see a Windows field named `NewProcessName`. See [log source](docs/explained/logsource.md).
 - `|base64` matches the whole field, and `|re` is an unanchored search. Details and a short example are in [matching](docs/explained/matching.md).
 - Correlation rules, filter documents, and `action: global` are refused. Scoring them as one-event true/false would be wrong.
@@ -127,5 +125,3 @@ Product and project names are trademarks of their owners. They are used only to 
 - [Changelog](CHANGELOG.md)
 - [Citation](CITATION.cff)
 - [Roadmap](ROADMAP.md)
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.

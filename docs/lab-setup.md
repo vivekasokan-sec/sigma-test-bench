@@ -1,6 +1,6 @@
 # Lab setup
 
-Vivek A built this lab on one computer with Docker. Three containers share a network named `viveka`. The image is Ubuntu 24.04, pinned by digest in `lab/run_lab.py`. The script is the rebuild. This page is the same procedure in order, with the output to expect.
+I built this lab on one computer with Docker. Three containers share a network named `viveka`. The image is Ubuntu 24.04, pinned by digest in `lab/run_lab.py`. The script is the rebuild. This page is the same procedure in order, with the output to expect.
 
 Authorized use only. Run it on a machine you own. The script reads `LAB_PASSWORD` from the environment and, if that variable is unset, generates a throwaway Samba password for the run. It writes `[lab-password]` into `lab/inventory.json`. That value is not a credential for any other system.
 

@@ -53,11 +53,6 @@ def test_readme_records_the_measurement() -> None:
     assert counts_line(evaluation.aggregate) in readme
     assert "sigma-test-bench run --rules rules --samples samples" in readme
     assert AUTHORIZED_USE in readme
-    credit = (
-        "Built with AI assistance; designed, reviewed and validated by "
-        "Vivek Asokan, security researcher and red teamer."
-    )
-    assert credit in readme
     lint_doc = (ROOT / "docs" / "explained" / "lint.md").read_text(encoding="utf-8")
     for code, _level, _text in _SARIF_RULES:
         assert code in lint_doc

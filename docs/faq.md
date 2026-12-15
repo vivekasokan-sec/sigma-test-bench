@@ -55,7 +55,3 @@ Markdown on stdout, or `--markdown`. JUnit with `--junit`. SARIF with `--sarif`.
 ## Which license?
 
 This project is MIT. pySigma is LGPL-2.1-only and is used unmodified. See [NOTICE](../NOTICE) and [THIRD_PARTY.md](../THIRD_PARTY.md).
-
-## Who wrote it?
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
