@@ -21,7 +21,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "pySigma==2.4.0",
+    "pySigma==2.5.0",
     "PyYAML==6.0.5",
 ]
 
