@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.2 - 2027-01-02
+
+- Changed the release workflow to generate the CycloneDX SBOM with cyclonedx-bom 9.0.2, installed from a hashed lock into a separate virtual environment. The previous generator used an older cyclonedx-bom that depended on `pkg_resources`, which current setuptools no longer provides.
+- v0.1.1 was tagged but had no published release because its SBOM step failed, which also skipped attestation. 0.1.2 includes all of the 0.1.1 fixes listed below.
+
 ## 0.1.1 - 2027-01-02
 
 - Fixed the type annotation of the YAML loader so type checking passes with the updated PyYAML stubs.

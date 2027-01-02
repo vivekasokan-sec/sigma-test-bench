@@ -51,7 +51,7 @@ You need Python 3.11 or newer.
 python -m pip install -e ".[dev]"
 ```
 
-Expected output ends with a line like `Successfully installed sigma-test-bench-0.1.1` (the other package names on that line can vary).
+Expected output ends with a line like `Successfully installed sigma-test-bench-0.1.2` (the other package names on that line can vary).
 
 2. Run the shipped rules and [labelled samples](docs/explained/labelled-samples.md):
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sigma-test-bench"
-version = "0.1.1"
+version = "0.1.2"
 description = "Unit-test Sigma detection rules against labelled events."
 readme = "README.md"
 requires-python = ">=3.11"

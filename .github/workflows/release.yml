@@ -25,10 +25,11 @@ jobs:
         run: |
           python -m pip install --require-hashes -r requirements/runtime.lock
           python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
-      - uses: CycloneDX/gh-python-generate-sbom@39fe80937489538e12de5a7b427e078649ec44bb # v2.0.0
-        with:
-          input: requirements/runtime.txt
-          output: sbom.cdx.xml
+      - name: Generate CycloneDX SBOM
+        run: |
+          python -m venv "$RUNNER_TEMP/sbom-venv"
+          "$RUNNER_TEMP/sbom-venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements/release.lock
+          "$RUNNER_TEMP/sbom-venv/bin/cyclonedx-py" requirements requirements/runtime.txt --output-format XML --output-file sbom.cdx.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-files

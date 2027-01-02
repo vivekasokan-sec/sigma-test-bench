@@ -32,7 +32,7 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as caught:
         main(["--version"])
     assert caught.value.code == 0
-    assert "0.1.1" in capsys.readouterr().out
+    assert "0.1.2" in capsys.readouterr().out
 
 
 def test_missing_rules_exit_2(tmp_path, capsys: pytest.CaptureFixture[str]) -> None:
