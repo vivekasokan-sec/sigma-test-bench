@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.1 - 2027-01-02
+
+- Fixed the type annotation of the YAML loader so type checking passes with the updated PyYAML stubs.
+- Pinned types-pyyaml to 6.0.12.20261230 for development and refreshed the runtime lock to pySigma 2.5.0.
+- Updated pySigma to 2.5.0, python-evtx to 0.8.1, ruff to 0.17.8, and mypy to 2.5.0.
 - Docs and licence notices.
 - The public-corpus file keeps match counts without rule ids or titles.
 - The lab password comes from `LAB_PASSWORD` or is generated for that run, and is not stored in the repository.

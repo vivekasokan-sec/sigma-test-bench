@@ -25,7 +25,9 @@ _LOGSOURCE_KEYS = {"category", "product", "service"}
 class _RuleLoader(yaml.SafeLoader):
     """Safe loader with a node cap and duplicate-key rejection."""
 
-    def compose_node(self, parent: yaml.nodes.Node | None, index: int) -> yaml.nodes.Node | None:
+    def compose_node(
+        self, parent: yaml.nodes.Node | None, index: yaml.nodes.Node | int | None
+    ) -> yaml.nodes.Node:
         count = getattr(self, "_node_count", 0) + 1
         self._node_count = count
         if count > YAML_NODE_LIMIT:

@@ -13,4 +13,4 @@ lab:
 	python3 lab/run_lab.py
 
 image:
-	docker build -t sigma-test-bench:0.1.0 .
+	docker build -t sigma-test-bench:0.1.1 .
